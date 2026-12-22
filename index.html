@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latonería y Pintura El Grande | Medellín</title>
+  <style>
+    :root {
+      --bg-dark: #0f1012;
+      --bg-card: #181a1e;
+      --bg-light: #f5f5f7;
+      --text-white: #ffffff;
+      --text-muted: #a1a1aa;
+      --text-dark: #18181b;
+      --accent-red: #d92b2b;
+      --accent-red-hover: #b82020;
+      --whatsapp-green: #1b6b3a;
+      --whatsapp-hover: #14532d;
+      --border-dark: #27272a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      padding-bottom: 85px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 16, 18, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-red);
+      background: #fff;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--accent-red);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .brand-text strong {
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+    }
+
+    nav a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-red);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 20px 28px;
+    }
+
+    .location-tag {
+      color: var(--accent-red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-red);
+      display: block;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      padding: 13px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-white);
+      padding: 13px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #3f3f46;
+      cursor: pointer;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .workshop-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .gallery-caption span {
+      color: var(--accent-red);
+      margin-right: 6px;
+      font-weight: 800;
+    }
+
+    .catalog-wrapper {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      padding: 40px 20px;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .catalog-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .catalog-subtitle {
+      color: var(--accent-red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .catalog-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #d4d4d8;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .catalog-note {
+      font-size: 0.88rem;
+      color: #52525b;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid #d4d4d8;
+      background: #fff;
+      color: var(--text-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #18181b;
+      color: #fff;
+      border-color: #18181b;
+    }
+
+    .results-count {
+      font-size: 0.9rem;
+      color: #52525b;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #e4e4e7;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-code {
+      color: var(--accent-red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #18181b;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: #52525b;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn-select {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #18181b;
+      background: #fff;
+      color: #18181b;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-select.selected {
+      background: #18181b;
+      color: #fff;
+    }
+
+    .btn-card-wa {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--accent-red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .contact-section {
+      background: var(--bg-dark);
+      color: var(--text-white);
+      padding: 40px 20px;
+    }
+
+    .contact-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .contact-box h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: var(--accent-red);
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .phone-link {
+      display: inline-block;
+      color: #fff;
+      background: #27272a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #090a0b;
+      border-top: 1px solid #27272a;
+      padding: 12px 20px;
+      z-index: 200;
+    }
+
+    .bottom-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quote-status small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .quote-status strong {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .btn-wa-float {
+      background-color: var(--whatsapp-green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-wa-float:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <img src="logo.png" alt="Logo El Grande" />
+      <div class="brand-text">
+        <span>Medellín • Laureles</span>
+        <strong>EL GRANDE</strong>
+      </div>
+    </a>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#taller">El taller</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="location-tag">LATONERÍA Y PINTURA EL GRANDE / MEDELLÍN</div>
+    <h1>Tu carro, <span>como nuevo.</span></h1>
+    <p>Especialistas en latonería, pintura automotriz, recubrimiento cerámico, desabollado, difuminados y retoques en Laureles. Pide tu valoración rápida por WhatsApp.</p>
+    <div class="hero-buttons">
+      <a href="#catalogo" class="btn-primary">Explorar catálogo</a>
+      <button onclick="sendWhatsAppQuote()" class="btn-secondary">Pedir valoración</button>
+    </div>
+    <img src="foto-principal.jpg" alt="Vehículo terminado en El Grande" class="hero-image" />
+  </section>
+
+  <section id="taller" class="workshop-section">
+    <div class="location-tag">TRABAJOS REALES EN MEDELLÍN</div>
+    <h2 class="section-title">Dentro del taller</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="trabajo-1.jpg" alt="Pintura y acabado espejo" />
+        <div class="gallery-caption"><span>01</span> Pintura y acabado espejo</div>
+      </div>
+      <div class="gallery-card">
+        <img src="trabajo-2.jpg" alt="Preparación y difuminados" />
+        <div class="gallery-caption"><span>02</span> Preparación y difuminados</div>
+      </div>
+      <div class="gallery-card">
+        <img src="trabajo-3.jpg" alt="Detallado y cerámico" />
+        <div class="gallery-caption"><span>03</span> Detallado y cerámico</div>
+      </div>
+      <div class="gallery-card">
+        <img src="trabajo-4.jpg" alt="Detallado interior" />
+        <div class="gallery-caption"><span>04</span> Detallado interior</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="catalog-wrapper">
+    <div class="catalog-container">
+      <div class="catalog-header">
+        <div>
+          <div class="catalog-subtitle">SERVICIOS AUTOMOTRICES • MEDELLÍN</div>
+          <h2>Catálogo</h2>
+        </div>
+      </div>
+
+      <input type="text" id="searchInput" class="search-box" placeholder="Buscar por servicio (ej. pintura, cerámico, abolladuras)..." />
+
+      <p class="catalog-note">Selecciona uno o varios servicios para armar tu cotización y enviarla directo a nuestro WhatsApp. El alcance, precio exacto y tiempo de entrega se confirman según el estado del vehículo.</p>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="pintura">Pintura</button>
+        <button class="filter-btn" data-filter="latoneria">Latonería</button>
+        <button class="filter-btn" data-filter="detallado">Detallado y Cerámico</button>
+      </div>
+
+      <div id="resultsCount" class="results-count">6 servicios disponibles</div>
+
+      <div class="services-grid">
+        <div class="service-card" data-category="pintura" data-name="Pintura general y por piezas">
+          <div>
+            <div class="service-code">PROCEDIMIENTO • PINT-01</div>
+            <h3>Pintura general y por piezas</h3>
+            <p>Renovación total de color o pintura por paneles con igualación computarizada y acabado de alta durabilidad.</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-select" onclick="toggleService(this, 'Pintura general y por piezas')">+ Agregar</button>
+            <a class="btn-card-wa" href="https://wa.me/573196043314?text=Hola%20Latoner%C3%ADa%20y%20Pintura%20El%20Grande,%20quiero%20cotizar%20Pintura%20general%20o%20por%20piezas" target="_blank">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="pintura" data-name="Difuminados y retoques">
+          <div>
+            <div class="service-code">PROCEDIMIENTO • PINT-02</div>
+            <h3>Difuminados y retoques</h3>
+            <p>Corrección puntual de rayones profundos, golpes de piedra y transición invisible entre piezas pintadas y originales.</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-select" onclick="toggleService(this, 'Difuminados y retoques')">+ Agregar</button>
+            <a class="btn-card-wa" href="https://wa.me/573196043314?text=Hola%20Latoner%C3%ADa%20y%20Pintura%20El%20Grande,%20quiero%20cotizar%20Difuminados%20y%20retoques" target="_blank">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="latoneria" data-name="Latonería automotriz">
+          <div>
+            <div class="service-code">PROCEDIMIENTO • LAT-01</div>
+            <h3>Latonería automotriz</h3>
+            <p>Enderezado estructural, ajuste de líneas de carrocería, reparación de bómperes plásticos y piezas metálicas.</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-select" onclick="toggleService(this, 'Latonería automotriz')">+ Agregar</button>
+            <a class="btn-card-wa" href="https://wa.me/573196043314?text=Hola%20Latoner%C3%ADa%20y%20Pintura%20El%20Grande,%20quiero%20cotizar%20Latoner%C3%ADa%20automotriz" target="_blank">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="latoneria" data-name="Sacada de abolladuras">
+          <div>
+            <div class="service-code">PROCEDIMIENTO • LAT-02</div>
+            <h3>Sacada de abolladuras</h3>
+            <p>Extracción de golpes y hundimientos en puertas, guardafangos y capó devolviendo la forma original de fábrica.</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-select" onclick="toggleService(this, 'Sacada de abolladuras')">+ Agregar</button>
+            <a class="btn-card-wa" href="https://wa.me/573196043314?text=Hola%20Latoner%C3%ADa%20y%20Pintura%20El%20Grande,%20quiero%20cotizar%20Sacada%20de%20abolladuras" target="_blank">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="detallado" data-name="Recubrimiento cerámico">
+          <div>
+            <div class="service-code">PROCEDIMIENTO • DET-01</div>
+            <h3>Recubrimiento cerámico</h3>
+            <p>Protección hidrofóbica de larga duración contra rayos UV, lluvia ácida, contaminantes y micro-rayones, con brillo extremo.</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-select" onclick="toggleService(this, 'Recubrimiento cerámico')">+ Agregar</button>
+            <a class="btn-card-wa" href="https://wa.me/573196043314?text=Hola%20Latoner%C3%ADa%20y%20Pintura%20El%20Grande,%20quiero%20cotizar%20Recubrimiento%20cer%C3%A1mico" target="_blank">Cotizar</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="detallado" data-name="Detallado automotriz">
+          <div>
+            <div class="service-code">PROCEDIMIENTO • DET-02</div>
+            <h3>Detallado automotriz</h3>
+            <p>Corrección de barniz, eliminación de piel de naranja y hologramas, restauración de farolas y limpieza profunda.</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-select" onclick="toggleService(this, 'Detallado automotriz')">+ Agregar</button>
+            <a class="btn-card-wa" href="https://wa.me/573196043314?text=Hola%20Latoner%C3%ADa%20y%20Pintura%20El%20Grande,%20quiero%20cotizar%20Detallado%20automotriz" target="_blank">Cotizar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="contact-section">
+    <div class="contact-container">
+      <div class="contact-box">
+        <h3>Ubicación del Taller</h3>
+        <p>Calle 43 # 75 - 52, Barrio Laureles<br />Medellín, Antioquia</p>
+        <a class="phone-link" href="https://www.google.com/maps/search/?api=1&query=Calle+43+%2375-52+Laureles+Medellin" target="_blank">Ver en Google Maps</a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Líneas de Atención</h3>
+        <p>Envíanos fotos del daño o del vehículo por WhatsApp para darte una valoración rápida:</p>
+        <a class="phone-link" href="https://wa.me/573196043314" target="_blank">WhatsApp 1: 319 604 3314</a>
+        <a class="phone-link" href="https://wa.me/573114264669" target="_blank">WhatsApp 2: 311 426 4669</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div class="quote-status">
+        <small>Mi cotización</small>
+        <strong id="selectedCount">Sin selección</strong>
+      </div>
+      <button class="btn-wa-float" onclick="sendWhatsAppQuote()">Cotizar por WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const selectedServices = [];
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    const searchInput = document.getElementById('searchInput');
+    const resultsCount = document.getElementById('resultsCount');
+
+    function filterCatalog() {
+      const activeCategory = document.querySelector('.filter-btn.active').dataset.filter;
+      const query = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+
+      serviceCards.forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name.toLowerCase();
+        const text = card.innerText.toLowerCase();
+
+        const matchesCategory = activeCategory === 'todos' || category === activeCategory;
+        const matchesSearch = name.includes(query) || text.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      resultsCount.textContent = `${visible} servicio${visible === 1 ? '' : 's'} disponible${visible === 1 ? '' : 's'}`;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCatalog();
+      });
+    });
+
+    searchInput.addEventListener('input', filterCatalog);
+
+    function toggleService(button, serviceName) {
+      const index = selectedServices.indexOf(serviceName);
+      if (index === -1) {
+        selectedServices.push(serviceName);
+        button.textContent = '✓ Seleccionado';
+        button.classList.add('selected');
+      } else {
+        selectedServices.splice(index, 1);
+        button.textContent = '+ Agregar';
+        button.classList.remove('selected');
+      }
+
+      const statusEl = document.getElementById('selectedCount');
+      if (selectedServices.length === 0) {
+        statusEl.textContent = 'Sin selección';
+      } else {
+        statusEl.textContent = `${selectedServices.length} servicio(s) seleccionado(s)`;
+      }
+    }
+
+    function sendWhatsAppQuote() {
+      const phone = '573196043314';
+      let message = 'Hola Latonería y Pintura El Grande, me gustaría cotizar los siguientes servicios:\n';
+
+      if (selectedServices.length > 0) {
+        selectedServices.forEach(s => {
+          message += `• ${s}\n`;
+        });
+        message += '\n¿Qué datos o fotos necesitan para darme una valoración?';
+      } else {
+        message = 'Hola Latonería y Pintura El Grande, me gustaría pedir una valoración para mi vehículo.';
+      }
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
